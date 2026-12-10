@@ -153,7 +153,7 @@ const money=n=>'$'+n.toFixed(2);
 const CAT=[['Full Groom',75,'Services'],['Bath',45,'Services'],['Nail Trim',15,'Services'],['Two-Step Dental',10,'Add-ons'],['De-shed',20,'Add-ons'],['Gland Expression',10,'Add-ons'],['Salmon Treats',12,'Retail'],['Chicken Jerky',9,'Retail'],['Frozen Raw Patties',28,'Retail']];
 const price=n=>CAT.find(c=>c[0]===n)[1], sum=a=>a.reduce((t,n)=>t+price(n),0);
 const PEOPLE=[{id:'maria',n:'Maria Lopez',ph:'0142',pets:'Biscuit'},{id:'mark',n:'Mark Lopez',ph:'0388',pets:'Duke'},{id:'derek',n:'Derek Chan',ph:'0917',pets:'Luna'},{id:'derekc',n:'Derek Chen',ph:'0263',pets:'Max'},{id:'priya',n:'Priya Shah',ph:'0475',pets:'Mochi'},{id:'priyas',n:'Priya Singh',ph:'0731',pets:'Coco'},{id:'tom',n:'Tom Becker',ph:'0559',pets:'Rocky, Pepper'},{id:'karen',n:'Karen Wu',ph:'0806',pets:'Ziggy'}];
-const person=id=>PEOPLE.find(p=>p.id===id);
+const person=id=>PEOPLE.find(p=>p.id===id), ph=n=>(PEOPLE.find(p=>p.n===n)||{}).ph||'';
 const CUST=[
  {n:'Maria Lopez',hi:"Hi! I'm here to pick up Biscuit.",tip:"Sure, let's do 20%."},
  {n:'Derek Chan',hi:"Hey there, picking up Luna.",tip:"Yeah, $10 is good."},
@@ -214,9 +214,9 @@ function renderCounter(){const c=CUST[S.cur],ini=c.n.split(' ').map(w=>w[0]).joi
 function renderPane(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
  const p=$('#pane');p.className='pane '+(S.tab==='groom'?'g':'r');p.innerHTML=S.tab==='groom'?groomHTML():regHTML()}
 function groomHTML(){
- if(!S.gv)return`<div class="lh">Today's tickets</div>`+S.tickets.map(t=>`<button class="row" data-gopen="${t.id}"><b>${t.pet}</b><i class="pill ${t.closed?'done':t.ready?'ok':'wip'}">${t.closed?'Closed':t.ready?'Ready for pickup':'In progress'}</i><span>${t.own} · groomer ${t.gr}</span><span class="amt">${money(sum(t.items))}</span></button>`).join('');
+ if(!S.gv)return`<div class="lh">Today's tickets</div>`+S.tickets.map(t=>`<button class="row" data-gopen="${t.id}"><b>${t.pet}</b><i class="pill ${t.closed?'done':t.ready?'ok':'wip'}">${t.closed?'Closed':t.ready?'Ready for pickup':'In progress'}</i><span>${t.own} · ···${ph(t.own)} · groomer ${t.gr}</span><span class="amt">${money(sum(t.items))}</span></button>`).join('');
  const t=tk(S.gv);
- return`<button class="back" data-back>‹ All tickets</button><div class="sheet"><h3>${t.pet}</h3><p class="small" style="margin:0">Owner ${t.own} · Groomer ${t.gr} · ${t.closed?'Closed':t.ready?'Ready for pickup':'In progress, still on the table'}</p>
+ return`<button class="back" data-back>‹ All tickets</button><div class="sheet"><h3>${t.pet}</h3><p class="small" style="margin:0">Owner ${t.own} · Phone ···${ph(t.own)} · Groomer ${t.gr} · ${t.closed?'Closed':t.ready?'Ready for pickup':'In progress, still on the table'}</p>
  <table class="lines">${t.items.map(n=>`<tr><td>${n}</td><td>${money(price(n))}</td></tr>`).join('')}<tr class="tot"><td>Services total</td><td>${money(sum(t.items))}</td></tr></table>
  <label class="lbl">Tip for ${t.gr}<div class="money"><span>$</span><input inputmode="decimal" data-ttip="${t.id}" value="${esc(t.tip)}" ${t.closed?'disabled':''}></div></label>
  ${t.closed?'':`<div class="pct">${[10,15,20].map(p=>`<button data-pct="${p}" data-pt="${t.id}">${p}% · ${money(sum(t.items)*p/100)}</button>`).join('')}</div>`}
