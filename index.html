@@ -103,6 +103,7 @@ ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:8px}
 .lbl{display:block;font-weight:800;margin:14px 0}textarea{display:block;width:100%;min-height:80px;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
 .custbox{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:12px 14px}
 .btn.teal{background:var(--teal)}.btn.dark{background:var(--reg)}.btn.wide{width:100%;margin-top:6px}
+.pct{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 8px}.pct button{min-height:44px;padding:6px 14px;border-radius:99px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:800;cursor:pointer;white-space:nowrap}
 .locked{color:var(--mute);font-weight:800;margin:6px 0}
 </style>
 <section class="screen" id="work">
@@ -149,7 +150,7 @@ ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:8px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+n.toFixed(2);
-const CAT=[['Full Groom (Small)',65],['Full Groom (Medium)',75],['Full Groom (Large)',95],['Bath (Small)',40],['Bath (Medium)',45],['Bath (Large)',55],['Nail Trim',12],['Nail Grind',15],['Teeth Brushing',10],['De-shed Treatment',20],['Dematting',10],['Salmon Treats',12],['Chicken Jerky',9],['Frozen Raw Patties',28]];
+const CAT=[['Full Groom',75,'Services'],['Bath',45,'Services'],['Nail Trim',15,'Services'],['Two-Step Dental',10,'Add-ons'],['De-shed',20,'Add-ons'],['Gland Expression',10,'Add-ons'],['Salmon Treats',12,'Retail'],['Chicken Jerky',9,'Retail'],['Frozen Raw Patties',28,'Retail']];
 const price=n=>CAT.find(c=>c[0]===n)[1], sum=a=>a.reduce((t,n)=>t+price(n),0);
 const PEOPLE=[{id:'maria',n:'Maria Lopez',ph:'0142',pets:'Biscuit'},{id:'mark',n:'Mark Lopez',ph:'0388',pets:'Duke'},{id:'derek',n:'Derek Chan',ph:'0917',pets:'Luna'},{id:'derekc',n:'Derek Chen',ph:'0263',pets:'Max'},{id:'priya',n:'Priya Shah',ph:'0475',pets:'Mochi'},{id:'priyas',n:'Priya Singh',ph:'0731',pets:'Coco'},{id:'tom',n:'Tom Becker',ph:'0559',pets:'Rocky, Pepper'},{id:'karen',n:'Karen Wu',ph:'0806',pets:'Ziggy'}];
 const person=id=>PEOPLE.find(p=>p.id===id);
@@ -170,8 +171,8 @@ const RULES=`<h3>Two apps, two jobs</h3>
 $('#rulesBox').innerHTML=RULES;
 let S,timers=[],tick,cname='';
 const fresh=()=>({
- tickets:[['T1','Biscuit','Maria Lopez','Jess',1,['Full Groom (Medium)','Nail Grind']],['T2','Luna','Derek Chan','Sam',1,['Bath (Large)','Teeth Brushing']],['T3','Mochi','Priya Shah','Jess',1,['Full Groom (Small)','De-shed Treatment']],['T6','Ziggy','Karen Wu','Alex',0,['Full Groom (Medium)']],['T4','Rocky','Tom Becker','Sam',1,['Full Groom (Large)']],['T5','Pepper','Tom Becker','Alex',1,['Nail Trim']]].map(([id,pet,own,gr,ready,items])=>({id,pet,own,gr,ready,items,tip:'',note:'',closed:false})),
- sales:[[101,'maria',['Full Groom (Medium)','Nail Grind']],[102,null,['Bath (Large)']],[103,'priyas',['Bath (Small)','De-shed Treatment']],[104,'tom',['Full Groom (Large)']],[105,'karen',['Full Groom (Medium)']]].map(([id,cust,items])=>({id,cust,items,tip:'',charged:false})),
+ tickets:[['T1','Biscuit','Maria Lopez','Jess',1,['Full Groom','Two-Step Dental']],['T2','Luna','Derek Chan','Sam',1,['Bath','De-shed']],['T3','Mochi','Priya Shah','Jess',1,['Full Groom','De-shed']],['T6','Ziggy','Karen Wu','Alex',0,['Bath']],['T4','Rocky','Tom Becker','Sam',1,['Full Groom']],['T5','Pepper','Tom Becker','Alex',1,['Nail Trim']]].map(([id,pet,own,gr,ready,items])=>({id,pet,own,gr,ready,items,tip:'',note:'',closed:false})),
+ sales:[[101,'maria',['Full Groom','Two-Step Dental']],[102,null,['Bath']],[103,'priyas',['Bath','De-shed']],[104,'tom',['Full Groom']],[105,'karen',['Bath']]].map(([id,cust,items])=>({id,cust,items,tip:'',charged:false})),
  cur:0,asked:[0,0,0,0],tab:'groom',gv:null,rv:null,switches:0,peeks:0,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t0:Date.now(),tTrain:0,tWork:0,custT:[],demat:false,phone:false,quiz:{}});
 const tk=id=>S.tickets.find(t=>t.id===id), sl=id=>S.sales.find(s=>s.id===+id);
 const tipNum=v=>{const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(n)?null:n};
@@ -218,6 +219,7 @@ function groomHTML(){
  return`<button class="back" data-back>‹ All tickets</button><div class="sheet"><h3>${t.pet}</h3><p class="small" style="margin:0">Owner ${t.own} · Groomer ${t.gr} · ${t.closed?'Closed':t.ready?'Ready for pickup':'In progress, still on the table'}</p>
  <table class="lines">${t.items.map(n=>`<tr><td>${n}</td><td>${money(price(n))}</td></tr>`).join('')}<tr class="tot"><td>Services total</td><td>${money(sum(t.items))}</td></tr></table>
  <label class="lbl">Tip for ${t.gr}<div class="money"><span>$</span><input inputmode="decimal" data-ttip="${t.id}" value="${esc(t.tip)}" ${t.closed?'disabled':''}></div></label>
+ ${t.closed?'':`<div class="pct">${[10,15,20].map(p=>`<button data-pct="${p}" data-pt="${t.id}">${p}% · ${money(sum(t.items)*p/100)}</button>`).join('')}</div>`}
  <label class="lbl">Notes for groomer<textarea data-note="${t.id}">${esc(t.note)}</textarea></label>
  ${t.closed?`<p class="locked">Ticket closed, paid out to ${t.gr}.</p>`:`<button class="btn teal wide" data-close="${t.id}">Close ticket &amp; pay out</button>`}</div>`}
 function regTotal(s){return sum(s.items)+(tipNum(s.tip)||0)}
@@ -236,8 +238,8 @@ function pickCust(q=''){const list=PEOPLE.filter(p=>(p.n+p.pets).toLowerCase().i
 
 function next(){S.custT.push(Date.now()-S.custStart);S.custStart=Date.now();S.cur++;
  if(S.cur>=4)return toQuiz();
- if(S.cur===1)timers.push(setTimeout(()=>{const t=tk('T2'),s=sl(102);if(S.cur===1&&!t.closed&&!s.charged&&$('#work').classList.contains('on')){t.items.push('Dematting');S.demat=true;renderPane();
-  modal(`<span class="tag">Groomer at the desk</span><h3>Sam says:</h3><p class="say">“Luna had some matting behind her ears. I just added a Dematting charge ($10) to her ticket.”</p><div class="acts"><button class="btn" data-shut>OK</button></div>`)}},12000));
+ if(S.cur===1)timers.push(setTimeout(()=>{const t=tk('T2'),s=sl(102);if(S.cur===1&&!t.closed&&!s.charged&&$('#work').classList.contains('on')){t.items.push('Gland Expression');S.demat=true;renderPane();
+  modal(`<span class="tag">Groomer at the desk</span><h3>Sam says:</h3><p class="say">“Luna needed her glands expressed, so I just added Gland Expression ($10) to her ticket.”</p><div class="acts"><button class="btn" data-shut>OK</button></div>`)}},12000));
  if(S.cur===2)timers.push(setTimeout(()=>{if($('#work').classList.contains('on')){S.phone=true;
   modal(`<span class="tag">Phone ringing</span><h3>Caller:</h3><p class="say">“Hi, this is Karen Wu, Ziggy's mom. Can you let Alex know Ziggy's left ear has been a little sore, so please be gentle? Thanks!”</p><div class="acts"><button class="btn" data-shut>Got it, hang up</button></div>`)}},10000));
  render()}
@@ -258,10 +260,10 @@ function grade(){const C=[],add=(g,label,ok,cat,d='')=>C.push({g,label,ok:!!ok,c
  const same=(a,b)=>[...a].sort().join('|')===[...b].sort().join('|');
  const tipOk=(v,e)=>{const n=tipNum(v);return e===0?(n===null||n===0):n===e};
  const shw=v=>tipNum(v)===null?'blank':money(tipNum(v));
- const SPEC=[['1 · Maria (Biscuit)',101,'maria',['Full Groom (Medium)','Nail Grind'],18,[['T1',18]]],
-  ['2 · Derek (Luna)',102,'derek',['Bath (Large)','Teeth Brushing',...(S.demat?['Dematting']:[])],10,[['T2',10]]],
-  ['3 · Priya (Mochi + treats)',103,'priya',['Full Groom (Small)','De-shed Treatment','Salmon Treats'],0,[['T3',0]]],
-  ['4 · Tom (Rocky + Pepper)',104,'tom',['Full Groom (Large)','Nail Trim'],25,[['T4',20],['T5',5]]]];
+ const SPEC=[['1 · Maria (Biscuit)',101,'maria',['Full Groom','Two-Step Dental'],17,[['T1',17]]],
+  ['2 · Derek (Luna)',102,'derek',['Bath','De-shed',...(S.demat?['Gland Expression']:[])],10,[['T2',10]]],
+  ['3 · Priya (Mochi + treats)',103,'priya',['Full Groom','De-shed','Salmon Treats'],0,[['T3',0]]],
+  ['4 · Tom (Rocky + Pepper)',104,'tom',['Full Groom','Nail Trim'],25,[['T4',20],['T5',5]]]];
  SPEC.forEach(([g,id,cu,items,tip,tix],i)=>{const s=sl(id);
   add(g,'Right customer attached in Register',s.cust===cu,'acc','Attached: '+(s.cust?person(s.cust).n:'nobody'));
   add(g,'Register items match the ticket',same(s.items,items),'acc','Register had: '+(s.items.join(', ')||'nothing'));
@@ -270,7 +272,7 @@ function grade(){const C=[],add=(g,label,ok,cat,d='')=>C.push({g,label,ok:!!ok,c
   tix.forEach(([t,v])=>add(g,tk(t).pet+'’s ticket tip '+money(v),tipOk(tk(t).tip,v),'tip','Entered '+shw(tk(t).tip)));
   add(g,'Sale charged',s.charged,'flow');add(g,tix.length>1?'Both tickets closed':'Ticket closed',tix.every(([t])=>tk(t).closed),'flow')});
  const g='Interruptions & attention';
- if(S.demat)add(g,'Caught Sam’s added Dematting charge',sl(102).items.includes('Dematting'),'multi');
+ if(S.demat)add(g,'Caught Sam’s added Gland Expression',sl(102).items.includes('Gland Expression'),'multi');
  else add(g,'Groomer update (skipped: candidate moved on before it fired)',true,'multi');
  add(g,'Added Priya’s salmon treats to the Register',sl(103).items.includes('Salmon Treats'),'multi');
  if(S.phone)add(g,'Put the phone message in Ziggy’s notes',/ear/i.test(tk('T6').note),'multi','Ziggy’s note: '+(tk('T6').note.trim()||'empty'));
@@ -312,12 +314,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.gopen){S.gv=d.gopen;return renderPane()}
  if(d.ropen){S.rv=+d.ropen;return renderPane()}
  if('back' in d){S.tab==='groom'?S.gv=null:S.rv=null;return renderPane()}
+ if(d.pct){const t=tk(d.pt);t.tip=(sum(t.items)*d.pct/100).toFixed(2);return renderPane()}
  if(d.close){tk(d.close).closed=true;return renderPane()}
  if('charge' in d){sl(S.rv).charged=true;return renderPane()}
  if(d.rm){sl(S.rv).items.splice(+d.rm,1);return renderPane()}
  if('pickc' in d)return modal(`<h3>Choose customer</h3><div class="money" style="max-width:none"><input id="csearch" placeholder="Search name or pet" autocomplete="off"></div><div class="pick" id="clist">${pickCust()}</div><div class="acts"><button class="btn ghost" data-shut>Cancel</button></div>`);
  if(d.setc){sl(S.rv).cust=d.setc;shut();return renderPane()}
- if('additem' in d)return modal(`<h3>Add item</h3><div class="pick grid">${CAT.map(([n,p])=>`<button data-addi="${n}"><b>${n}</b><small>${money(p)}</small></button>`).join('')}</div><div class="acts"><button class="btn ghost" data-shut>Cancel</button></div>`);
+ if('additem' in d)return modal(`<h3>Add item</h3>${['Services','Add-ons','Retail'].map(g=>`<div class="lh" style="margin-top:14px">${g}</div><div class="pick grid" style="margin-top:4px">${CAT.filter(c=>c[2]===g).map(([n,p])=>`<button data-addi="${n}"><b>${n}</b><small>${money(p)}</small></button>`).join('')}</div>`).join('')}<div class="acts"><button class="btn ghost" data-shut>Cancel</button></div>`);
  if(d.addi){sl(S.rv).items.push(d.addi);shut();return renderPane()}
  if(d.q!=null){S.quiz[+d.q]=+d.a;drawQuiz()}
 });
