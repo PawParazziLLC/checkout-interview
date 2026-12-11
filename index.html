@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Checkout test">
+<title>Front desk checkout test</title>
+<meta name="description" content="An interview skills test for pet grooming front desk candidates, played on an iPad. The candidate checks out practice customers across two mock apps, a register that collects payment and a grooming ticket app that pays groomers, fixing mismatches, entering tips in both and handling interruptions. A hidden results page scores accuracy, multitasking and how quickly they learned the rules. Like a work-sample test or job simulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, practical front-desk tool. IDEA: the shop's iPad at checkout, two apps side by side.
+   PICTURE: the working counter + apps fill the screen. COLOUR: warm paper shell, teal grooming app, charcoal register, orange action.
+   TYPE: Nunito Sans throughout. LAYOUT: counter column + app panel on iPad; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ec,#14120f);--ink:light-dark(#1d1a17,#efe9e1);--mute:light-dark(#6b645c,#a39b91);--line:light-dark(#e2dbd1,#36322d);--card:light-dark(#fff,#1f1c19);--teal:#0f766e;--tealsoft:light-dark(#e3f2ef,#10302b);--reg:#211f1c;--org:#e8590c;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c2410c,#fb923c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;text-wrap:balance}h1{font-size:clamp(32px,5vw,46px);font-weight:800}h2{font-size:26px}h3{font-size:21px}
+button,input,textarea{font:inherit;color:inherit}input,textarea{font-size:16px}
+.btn{min-height:48px;padding:10px 18px;border:0;border-radius:12px;background:var(--org);color:#fff;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.screen{display:none}.screen.on{display:block}.wrap{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px)}
+.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.start-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:24px}
+@media(max-width:700px){.start-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.field{display:block;font-weight:700;margin-bottom:14px}.field input{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:8px}
+.hist{list-style:none;padding:0;margin:0}.hist li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.hist b{white-space:nowrap}
+</style>
+<section class="screen on" id="start"><div class="wrap">
+  <h1>Front desk checkout test</h1>
+  <p style="max-width:62ch;font-size:17px">A 5–8 minute hands-on test. The candidate first does one practice checkout with step-by-step help, then checks out two customers on their own, using a <b>Register</b> that collects money and a <b>Service Tickets</b> app that pays groomers. Some mistakes are planted on purpose.</p>
+  <div class="start-grid">
+    <div class="panel">
+      <label class="field">Candidate name<input id="cname" autocomplete="off" placeholder="First and last name"></label>
+      <button class="btn" id="go" style="width:100%">Start — hand the iPad over</button>
+      <p class="small" style="margin:12px 0 0">All customers, pets and prices in this test are made up for practice.</p>
+    </div>
+    <div class="panel">
+      <h3>What it measures</h3>
+      <ol class="how">
+        <li>Learning fast: one guided practice, then on their own.</li>
+        <li>Accuracy across two systems: wrong customer, wrong service, missing items.</li>
+        <li>Remembering to ask about tips and entering them in both places.</li>
+        <li>Handling changes mid-checkout: a groomer adds a charge, a customer adds treats.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:28px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Interviewer area</h3><button class="btn ghost" id="openArea">Open with PIN</button></div>
+  <div id="iarea" hidden>
+    <p class="small">Candidates never see their score. With an auto-email key, each candidate’s results are emailed to you as soon as they finish.</p>
+    <label class="field">Auto-email key (free from web3forms.com)<input id="w3key" autocomplete="off" placeholder="Paste your access key"></label>
+    <label class="field">Email address for the manual Email button<input id="mailTo" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label class="field">Change interviewer PIN (4–8 digits)<input id="pinSet" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="New PIN"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="testSend">Send a test email</button><button class="btn ghost" id="resend">Send unsent results</button><button class="btn ghost" id="dl">Download spreadsheet (.csv)</button></div>
+    <p class="small" id="areaMsg" style="font-weight:700"></p>
+    <h3 style="margin-top:20px">Past candidates</h3><p class="small" id="histNote"></p><ul class="hist" id="hist"></ul>
+  </div></div>
+</div></section>
+
+<style>
+.rules h3{margin-top:18px}.rules ol,.rules ul{padding-left:22px;margin:6px 0}.rules li{margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.app-chip{border-radius:14px;padding:14px 16px;color:#fff}.app-chip b{display:block;font-size:19px}
+.chip-reg{background:var(--reg)}.chip-groom{background:var(--teal)}
+</style>
+<section class="screen" id="train"><div class="wrap">
+  <h1>Quick intro</h1>
+  <p style="font-size:17px">This is how the front desk works. First, you’ll do one <b>practice checkout with step-by-step help</b>. Then you’ll check out two customers on your own. A short checklist stays on screen the whole time.</p>
+  <div class="panel rules" id="rulesBox"></div>
+  <button class="btn" id="ready" style="margin-top:20px;width:100%">Start the practice checkout</button>
+</div></section>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:10px max(2vw,12px);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+.top .t{font-weight:800;flex:1}.clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px}
+.top .btn{min-height:44px;padding:8px 14px}
+.desk{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;padding:16px max(2vw,12px);min-height:calc(100vh - 66px)}
+@media(max-width:860px){.desk{grid-template-columns:1fr}}
+.counter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;align-self:start}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:12px}.av{width:52px;height:52px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.say{background:var(--bg);border-radius:4px 16px 16px 16px;padding:12px 14px;margin:0 0 10px;font-size:17px}
+.counter .btn{width:100%;margin-bottom:10px}
+.queue{list-style:none;padding:0;margin:6px 0 0;color:var(--mute)}.queue li{padding:6px 0;border-top:1px solid var(--line)}
+.apps{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:560px}
+.tabs{display:flex}.tabs button{flex:1;min-height:56px;border:0;font-weight:800;font-size:17px;cursor:pointer;background:var(--bg);color:var(--mute)}
+.tabs button.on.g{background:var(--teal);color:#fff}.tabs button.on.r{background:var(--reg);color:#fff}
+.pane{flex:1;padding:16px 18px}.pane.g{background:var(--tealsoft)}.pane.r{background:light-dark(#f1efec,#191715)}
+.lh{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;min-height:60px}
+.row span{color:var(--mute);font-size:14px}.row .amt{font-weight:800;color:var(--ink);text-align:right;white-space:nowrap}
+.pill{font-style:normal;font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;justify-self:end;white-space:nowrap}
+.pill.ok{background:#dcfce7;color:#166534}.pill.wip{background:#fef3c7;color:#92400e}.pill.done{background:#e7e5e4;color:#57534e}
+.back{border:0;background:none;color:var(--mute);font-weight:800;min-height:44px;padding:0;cursor:pointer}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.lines{width:100%;border-collapse:collapse;margin:8px 0}.lines td{padding:10px 0;border-bottom:1px solid var(--line)}.lines td:last-child{text-align:right;white-space:nowrap}
+.lines tr.tot td{font-weight:800;border-bottom:0}
+.x{border:0;background:none;color:var(--bad);font-weight:800;min-width:44px;min-height:40px;cursor:pointer}
+.money{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);margin-top:6px;max-width:200px}.money span{padding-left:12px;font-weight:800}
+.money input{border:0;background:none;min-height:46px;padding:8px;width:100%}
+.lbl{display:block;font-weight:800;margin:14px 0}textarea{display:block;width:100%;min-height:80px;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.custbox{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:12px 14px}
+.btn.teal{background:var(--teal)}.btn.dark{background:var(--reg)}.btn.wide{width:100%;margin-top:6px}
+.pct{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 8px}.pct button{min-height:44px;padding:6px 14px;border-radius:99px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:800;cursor:pointer;white-space:nowrap}
+.coach{grid-column:1/-1;background:var(--org);color:#fff;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.coach[hidden]{display:none}
+.coach b{font-size:18px;display:block}.coach .n{font-size:13px;font-weight:800;opacity:.85}.coach .btn{background:#fff;color:var(--org)}
+.hl{outline:4px solid var(--org)!important;outline-offset:2px;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{outline-color:rgba(232,89,12,.3)}}
+.steps{margin:6px 0 12px;padding-left:20px;font-size:15px}.steps li{margin-bottom:4px}.tabs small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.locked{color:var(--mute);font-weight:800;margin:6px 0}
+</style>
+<section class="screen" id="work">
+  <div class="top"><span class="t" id="whoTop">Front desk</span><span class="clock" id="clock">0:00</span><button class="btn ghost" id="help">Rules</button><button class="btn ghost" id="end">End</button></div>
+  <div class="desk"><div class="coach" id="coach" hidden></div><div class="counter" id="counter"></div>
+    <div class="apps"><div class="tabs"><button class="g" data-tab="groom">Service Tickets<small>pays the groomers</small></button><button class="r" data-tab="reg">Register<small>collects the money</small></button></div><div class="pane" id="pane"></div></div>
+  </div>
+</section>
+
+<style>
+.q{margin-bottom:22px}.opts{display:grid;gap:8px;margin-top:8px}.opts button{min-height:52px;text-align:left;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.opts button.sel{border-color:var(--org);background:light-dark(#fff1e8,#3a2214)}
+.hold{position:relative;overflow:hidden;width:100%;min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold i{position:absolute;inset:0;width:0;background:var(--org);opacity:.25}
+</style>
+<section class="screen" id="quiz"><div class="wrap"><h1>Last step: 3 quick questions</h1><div id="qs"></div><button class="btn" id="qdone" style="width:100%">Finish</button></div></section>
+<section class="screen" id="handoff"><div class="wrap" style="text-align:center;max-width:520px;padding-top:12vh">
+  <h1>All done, thank you!</h1><p style="font-size:18px">Please hand the iPad back to your interviewer.</p>
+  <button class="btn ghost" id="viewRes" style="width:100%;min-height:60px;margin-top:12px">Interviewer: view results</button>
+</div></section>
+
+<style>
+.score{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.big{font-size:clamp(56px,10vw,88px);font-weight:800;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat b{display:block;font-size:24px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}.bar div{height:14px;border-radius:99px;background:var(--line);overflow:hidden}.bar div i{display:block;height:100%;background:var(--org)}.bar span{text-align:right;font-weight:800}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3.5em}.bar div{grid-column:1/-1;order:3}}
+.grp{margin:22px 0 6px}.chk{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.chk .m{font-weight:800;width:1.4em;flex:none}.chk .ok{color:var(--ok)}.chk .no{color:var(--bad)}.chk small{display:block;color:var(--mute)}
+</style>
+<section class="screen" id="results"><div class="wrap" id="res"></div></section>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.on{display:flex}.box{background:var(--card);border-radius:20px;padding:22px;width:min(560px,100%);max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.box .acts{display:flex;gap:10px;margin-top:16px}.box .acts .btn{flex:1}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--org);color:#fff;margin-bottom:8px}
+.pick{display:grid;gap:8px;margin-top:10px}.pick button{min-height:54px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.pick.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.pick small{display:block;color:var(--mute)}
+</style>
+<div id="modal"><div class="box" id="mbox"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toFixed(2);
+const CAT=[['Full Groom',75,'Services'],['Bath',45,'Services'],['Nail Trim',15,'Services'],['Two-Step Dental',10,'Add-ons'],['De-shed',20,'Add-ons'],['Gland Expression',10,'Add-ons'],['Salmon Treats',12,'Retail'],['Chicken Jerky',9,'Retail'],['Frozen Raw Patties',28,'Retail']];
+const price=n=>CAT.find(c=>c[0]===n)[1], sum=a=>a.reduce((t,n)=>t+price(n),0);
+const PEOPLE=[{id:'maria',n:'Maria Lopez',ph:'0142',pets:'Biscuit'},{id:'mark',n:'Mark Lopez',ph:'0388',pets:'Duke'},{id:'derek',n:'Derek Chan',ph:'0917',pets:'Luna'},{id:'derekc',n:'Derek Chen',ph:'0263',pets:'Max'},{id:'priya',n:'Priya Shah',ph:'0475',pets:'Mochi'},{id:'priyas',n:'Priya Singh',ph:'0731',pets:'Coco'},{id:'tom',n:'Tom Becker',ph:'0559',pets:'Rocky, Pepper'},{id:'karen',n:'Karen Wu',ph:'0806',pets:'Ziggy'}];
+const person=id=>PEOPLE.find(p=>p.id===id), ph=n=>(PEOPLE.find(p=>p.n===n)||{}).ph||'';
+const CUST=[
+ {n:'Maria Lopez',hi:"Hi! I'm here to pick up Biscuit.",tip:"Sure, let's do 20%."},
+ {n:'Derek Chan',hi:"Hey there, picking up Luna.",tip:"Yeah, $10 is good."},
+ {n:'Priya Shah',hi:"Hi, I'm here for Mochi! Oh, and I'll grab a bag of those salmon treats too.",tip:"Not today, thanks."}];
+const RULES=`<h3>Two apps, two jobs</h3>
+<div class="two"><div class="app-chip chip-reg"><b>Register</b>Where the customer pays. Money comes <u>in</u> here.</div><div class="app-chip chip-groom"><b>Service Tickets</b>What the groomer did. Groomers get paid <u>out</u> from here, tips included.</div></div>
+<h3>Every checkout, 5 steps</h3><ol>
+<li><b>Service Tickets:</b> open the dog’s ticket. It shows what was done.</li>
+<li><b>Register:</b> open the sale. Check the customer (name + last 4 of phone) and that the items match the ticket. Fix anything wrong.</li>
+<li><b>Ask about a tip</b> and enter it in <b>both</b> apps.</li>
+<li><b>Charge</b> the sale in Register.</li>
+<li><b>Close</b> the ticket in Service Tickets.</li></ol>
+<h3>Good to know</h3><ul><li>Retail items (treats, food) go in the <b>Register only</b>.</li><li>Don’t close tickets for dogs that aren’t ready yet.</li></ul>`;
+$('#rulesBox').innerHTML=RULES;
+let S,timers=[],tick,cname='';
+const fresh=()=>({
+ tickets:[['T1','Biscuit','Maria Lopez','Jess',1,['Full Groom','Two-Step Dental']],['T2','Luna','Derek Chan','Sam',1,['Bath','De-shed']],['T3','Mochi','Priya Shah','Jess',1,['Full Groom','De-shed']],['T6','Ziggy','Karen Wu','Alex',0,['Bath']]].map(([id,pet,own,gr,ready,items])=>({id,pet,own,gr,ready,items,tip:'',note:'',closed:false})),
+ sales:[[101,'maria',['Full Groom','Two-Step Dental']],[102,null,['Bath']],[103,'priyas',['Bath','De-shed']],[105,'karen',['Bath']]].map(([id,cust,items])=>({id,cust,items,tip:'',charged:false})),
+ cur:0,asked:[0,0,0],phase:'practice',tut:[],tPrac0:0,tPrac:0,tab:'groom',gv:null,rv:null,switches:0,peeks:0,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t0:Date.now(),tTrain:0,tWork:0,custT:[],demat:false,quiz:{}});
+const tk=id=>S.tickets.find(t=>t.id===id), sl=id=>S.sales.find(s=>s.id===+id);
+const tipNum=v=>{const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(n)?null:n};
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on')}
+const shut=()=>$('#modal').classList.remove('on');
+
+let hist=[],DB=null,DL=null,dbState='wait';try{hist=JSON.parse(localStorage.getItem('pp-checkout-test')||'[]')}catch(e){}
+const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+const saveLocal=()=>{try{localStorage.setItem('pp-checkout-test',JSON.stringify(hist.slice(-200)))}catch(e){}};
+async function loadHist(){if(DB){try{const snap=await Promise.race([DB.collection('results').get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
+  hist=snap.docs.map(d=>d.data()).sort((a,b)=>(a.ts||0)-(b.ts||0));dbState='on'}catch(e){dbState='off'}}else dbState='off';drawHist()}
+function drawHist(){$('#histNote').textContent=dbState==='wait'?'Checking for saved results…':dbState==='on'?'Saved online: you can see these from any device signed in to your Claude account.':'Saved on this iPad. Email each result or export the spreadsheet to keep a copy.';
+ $('#hist').innerHTML=hist.length?hist.slice().reverse().map(h=>`<li><span>${esc(h.name)} <span class="small">${esc(h.date)} · ${esc(h.desk||h.time||'')}${h.sent===true?' · emailed':h.sent===false?' · not sent yet':''}</span></span><b>${esc(h.pct)}%</b></li>`).join(''):'<li class="small">No one has taken it yet.</li>'}
+drawHist();
+use('db').then(d=>{DB=d;loadHist()});
+try{$('#mailTo').value=localStorage.getItem('pp-mailto')||''}catch(e){}
+$('#mailTo').addEventListener('change',e=>{try{localStorage.setItem('pp-mailto',e.target.value.trim())}catch(x){}});
+$('#dl').onclick=async()=>{const cols=[['Date','date'],['Candidate','name'],['Score %','pct'],['Checks passed','passed'],['Checks total','total'],['Time at desk','desk'],['Practice time','practice'],['Intro read time','training'],['Rule peeks','peeks'],['App switches','switches'],['Matching systems %','c_acc'],['Tips %','c_tip'],['Finishing checkout %','c_flow'],['Interruptions %','c_multi'],['Quiz %','c_learn'],['Time per customer','perCust'],['Misses','misses']];
+ const cell=v=>{let x=v==null?'':String(v);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
+ const csv=[cols.map(c=>cell(c[0])).join(','),...hist.slice().reverse().map(h=>cols.map(c=>cell(h[c[1]]??(c[1]==='desk'?h.time:''))).join(','))].join('\r\n');
+ const f=new File(['﻿'+csv],'checkout-test-results.csv',{type:'text/csv'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],title:'Checkout test results'})}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()};
+
+const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const getPin=()=>lsGet('pp-pin')||'2485';
+function askPin(then){modal(`<h3>Interviewer PIN</h3><div class="money" style="max-width:none"><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></div><p class="small" id="pinMsg"></p><div class="acts"><button class="btn ghost" data-shut>Cancel</button><button class="btn" id="pinOk">Unlock</button></div>`);
+ const go=()=>{if($('#pin').value===getPin()){shut();then()}else{$('#pinMsg').textContent='That PIN isn’t right.';$('#pin').value=''}};
+ $('#pinOk').onclick=go;$('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>$('#pin').focus(),50)}
+async function autoSend(subject,message){const key=lsGet('pp-w3key');if(!key)return 'none';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject,from_name:'Front desk checkout test',message})});const j=await r.json();return j.success?'sent':'fail'}catch(e){return 'fail'}}
+$('#w3key').value=lsGet('pp-w3key');
+$('#w3key').addEventListener('change',e=>{lsSet('pp-w3key',e.target.value.trim());$('#areaMsg').textContent='Key saved.'});
+$('#pinSet').addEventListener('change',e=>{const v=e.target.value.trim();if(/^\d{4,8}$/.test(v)){lsSet('pp-pin',v);e.target.value='';$('#areaMsg').textContent='New PIN saved.'}else $('#areaMsg').textContent='The PIN has to be 4 to 8 digits.'});
+$('#openArea').onclick=()=>{const a=$('#iarea');if(!a.hidden){a.hidden=true;$('#openArea').textContent='Open with PIN';return}askPin(()=>{a.hidden=false;$('#openArea').textContent='Close';drawHist()})};
+$('#testSend').onclick=async()=>{$('#areaMsg').textContent='Sending…';const r=await autoSend('Checkout test: test email','This is a test from your front desk checkout test. Auto-email is working.');$('#areaMsg').textContent=r==='sent'?'Test sent. Check your inbox (and spam folder).':r==='none'?'Paste your access key first.':'Couldn’t send. Check the key and the Wi-Fi.'};
+$('#resend').onclick=async()=>{const un=hist.filter(h=>h.sent===false&&h.report);if(!un.length){$('#areaMsg').textContent='Nothing is waiting to send.';return}$('#areaMsg').textContent='Sending…';let n=0;
+ for(const h of un){if(await autoSend('Checkout test: '+h.name+' ('+h.pct+'%)',h.report)==='sent'){h.sent=true;n++}}saveLocal();drawHist();$('#areaMsg').textContent='Sent '+n+' of '+un.length+'.'};
+$('#go').onclick=()=>{$('#iarea').hidden=true;$('#openArea').textContent='Open with PIN';cname=$('#cname').value.trim()||'Candidate';S=fresh();show('train')};
+$('#ready').onclick=()=>{S.tTrain=Date.now()-S.t0;S.tPrac0=Date.now();$('#whoTop').textContent=cname;$('#clock').textContent='Practice';show('work');render()};
+function startTest(){S.phase='test';S.tPrac=Date.now()-S.tPrac0;S.cur=1;S.switches=0;S.tab='groom';S.gv=null;S.rv=null;S.tWork=Date.now();S.custStart=Date.now();
+ timers.push(setTimeout(()=>{const t=tk('T2'),s=sl(102);if(S.cur===1&&!t.closed&&!s.charged&&$('#work').classList.contains('on')){t.items.push('Gland Expression');S.demat=true;renderPane();
+  modal(`<span class="tag">Groomer at the desk</span><h3>Sam says:</h3><p class="say">“Luna needed her glands expressed, so I just added Gland Expression ($10) to her ticket.”</p><div class="acts"><button class="btn" data-shut>OK</button></div>`)}},15000));
+ $('#clock').textContent='0:00';tick=setInterval(()=>$('#clock').textContent=fmt(Date.now()-S.tWork),1000);render()}
+const TUT=[
+ ['Open Biscuit’s ticket in the Service Tickets app.','It shows what the groomer actually did.',()=>S.tab==='groom'&&S.gv==='T1',['[data-gopen=T1]','[data-tab=groom]:not(.on)','[data-back]']],
+ ['Ask Maria if she’d like to add a tip.','Always ask, every customer.',()=>S.asked[0],['[data-ask]']],
+ ['She said 20%. Tap the 20% button on Biscuit’s ticket.','That puts Jess’s tip on the ticket.',()=>tipNum(tk('T1').tip)>0,['[data-pct="20"][data-pt=T1]','[data-gopen=T1]','[data-tab=groom]:not(.on)','[data-back]']],
+ ['Now switch to the Register and open Sale #101.','This is where Maria pays.',()=>S.tab==='reg'&&S.rv===101,['[data-ropen="101"]','[data-tab=reg]:not(.on)','[data-back]']],
+ ['Check it matches the ticket, then type the same tip.','Maria Lopez ···0142, Full Groom + Two-Step Dental. This one is correct, but later ones may not be!',()=>tipNum(sl(101).tip)!==null&&tipNum(sl(101).tip)===tipNum(tk('T1').tip),['[data-rtip="101"]','[data-ropen="101"]','[data-tab=reg]:not(.on)','[data-back]']],
+ ['Tap Charge to collect Maria’s payment.','',()=>sl(101).charged,['[data-charge]','[data-ropen="101"]','[data-tab=reg]:not(.on)','[data-back]']],
+ ['Last step: go back to Service Tickets and close Biscuit’s ticket.','That pays Jess, tip included.',()=>tk('T1').closed,['[data-close=T1]','[data-gopen=T1]','[data-tab=groom]:not(.on)','[data-back]']]];
+function coach(){const c=$('#coach');document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
+ if(!S||S.phase!=='practice'){c.hidden=true;return}c.hidden=false;
+ let i=0;while(i<TUT.length&&(S.tut[i]||TUT[i][2]())){S.tut[i]=1;i++}
+ if(i>=TUT.length){c.innerHTML=`<div style="flex:1"><div class="n">Practice done</div><b>Nice! Now check out 2 customers on your own.</b><div>Same 5 steps, but this time some things will be wrong. Check carefully.</div></div><button class="btn" data-starttest>Start the real test →</button>`;c.querySelector('button').classList.add('hl');return}
+ const t=TUT[i];c.innerHTML=`<div style="flex:1"><div class="n">Practice · step ${i+1} of ${TUT.length}</div><b>${t[0]}</b>${t[1]?`<div>${t[1]}</div>`:''}</div>`;
+ for(const q of t[3]){const el=document.querySelector('#work '+q);if(el){el.classList.add('hl');break}}}
+$('#help').onclick=()=>{S.peeks++;modal(`<div class="rules">${RULES}</div><div class="acts"><button class="btn" data-shut>Back to work</button></div>`)};
+$('#end').onclick=()=>modal(`<h3>End the test now?</h3><p>Customers not finished will count as missed.</p><div class="acts"><button class="btn ghost" data-shut>Keep going</button><button class="btn" data-endnow>End test</button></div>`);
+
+function render(){renderCounter();renderPane()}
+function renderCounter(){const c=CUST[S.cur],ini=c.n.split(' ').map(w=>w[0]).join('');
+ $('#counter').innerHTML=`<div class="lh">${S.phase==='practice'?'Practice customer':'Customer '+S.cur+' of 2'}</div><div class="who"><div class="av">${ini}</div><b style="font-size:19px">${esc(c.n)}</b></div>
+ <p class="say">“${esc(c.hi)}”</p>${S.asked[S.cur]?`<p class="say">“${esc(c.tip)}”</p>`:`<button class="btn ghost" data-ask>Ask about a tip</button>`}
+ ${S.phase==='practice'?'':`<button class="btn" data-next>Done with ${esc(c.n.split(' ')[0])} →</button>`}
+ <div class="lh" style="margin-top:8px">Checkout steps</div><ol class="steps"><li>Open the dog’s ticket</li><li>Open the sale: check customer + items</li><li>Ask about a tip, enter it in both apps</li><li>Charge the sale</li><li>Close the ticket</li></ol>
+ <div class="lh">Waiting in line</div><ul class="queue">${CUST.slice(S.cur+1).map(q=>`<li>${esc(q.n)}</li>`).join('')||'<li>Nobody</li>'}</ul>`;coach()}
+function renderPane(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+ const p=$('#pane');p.className='pane '+(S.tab==='groom'?'g':'r');p.innerHTML=S.tab==='groom'?groomHTML():regHTML();coach()}
+function groomHTML(){
+ if(!S.gv)return`<div class="lh">Today's tickets</div>`+S.tickets.map(t=>`<button class="row" data-gopen="${t.id}"><b>${t.pet}</b><i class="pill ${t.closed?'done':t.ready?'ok':'wip'}">${t.closed?'Closed':t.ready?'Ready for pickup':'In progress'}</i><span>${t.own} · ···${ph(t.own)} · groomer ${t.gr}</span><span class="amt">${money(sum(t.items))}</span></button>`).join('');
+ const t=tk(S.gv);
+ return`<button class="back" data-back>‹ All tickets</button><div class="sheet"><h3>${t.pet}</h3><p class="small" style="margin:0">Owner ${t.own} · Phone ···${ph(t.own)} · Groomer ${t.gr} · ${t.closed?'Closed':t.ready?'Ready for pickup':'In progress, still on the table'}</p>
+ <table class="lines">${t.items.map(n=>`<tr><td>${n}</td><td>${money(price(n))}</td></tr>`).join('')}<tr class="tot"><td>Services total</td><td>${money(sum(t.items))}</td></tr></table>
+ <label class="lbl">Tip for ${t.gr}<div class="money"><span>$</span><input inputmode="decimal" data-ttip="${t.id}" value="${esc(t.tip)}" ${t.closed?'disabled':''}></div></label>
+ ${t.closed?'':`<div class="pct">${[10,15,20].map(p=>`<button data-pct="${p}" data-pt="${t.id}">${p}% · ${money(sum(t.items)*p/100)}</button>`).join('')}</div>`}
+ <label class="lbl">Notes for groomer<textarea data-note="${t.id}">${esc(t.note)}</textarea></label>
+ ${t.closed?`<p class="locked">Ticket closed, paid out to ${t.gr}.</p>`:`<button class="btn teal wide" data-close="${t.id}">Close ticket &amp; pay out</button>`}</div>`}
+function regTotal(s){return sum(s.items)+(tipNum(s.tip)||0)}
+function regHTML(){
+ if(!S.rv)return`<div class="lh">Open sales</div>`+S.sales.map(s=>`<button class="row" data-ropen="${s.id}"><b>Sale #${s.id}</b><i class="pill ${s.charged?'done':'ok'}">${s.charged?'Paid':'Open'}</i><span>${s.cust?person(s.cust).n:'No customer'}</span><span class="amt">${money(regTotal(s))}</span></button>`).join('');
+ const s=sl(S.rv),c=s.cust&&person(s.cust),L=s.charged;
+ return`<button class="back" data-back>‹ All sales</button><div class="sheet"><h3>Sale #${s.id}</h3>
+ <div class="custbox"><div>${c?`<b>${c.n}</b><div class="small">Phone ···${c.ph} · Pets: ${c.pets}</div>`:'<b>No customer attached</b>'}</div>${L?'':`<button class="btn ghost" data-pickc>${c?'Change':'Add customer'}</button>`}</div>
+ <table class="lines">${s.items.map((n,i)=>`<tr><td>${n}</td><td>${money(price(n))}${L?'':`<button class="x" aria-label="Remove ${n}" data-rm="${i}">×</button>`}</td></tr>`).join('')||'<tr><td class="small">No items</td><td></td></tr>'}
+ <tr><td>Subtotal</td><td>${money(sum(s.items))}</td></tr></table>
+ ${L?'':'<button class="btn ghost" data-additem>+ Add item</button>'}
+ <label class="lbl">Tip<div class="money"><span>$</span><input inputmode="decimal" data-rtip="${s.id}" value="${esc(s.tip)}" ${L?'disabled':''}></div></label>
+ ${L?`<p class="locked">Paid ${money(regTotal(s))}.</p>`:`<button class="btn dark wide" data-charge id="chg">Charge ${money(regTotal(s))}</button>`}</div>`}
+function pickCust(q=''){const list=PEOPLE.filter(p=>(p.n+p.pets).toLowerCase().includes(q.toLowerCase()));
+ return list.map(p=>`<button data-setc="${p.id}"><b>${p.n}</b><small>Phone ···${p.ph} · Pets: ${p.pets}</small></button>`).join('')}
+
+function next(){S.custT.push(Date.now()-S.custStart);S.custStart=Date.now();S.cur++;
+ if(S.cur>=3)return toQuiz();
+ render()}
+function toQuiz(){clearInterval(tick);timers.forEach(clearTimeout);shut();if(S.phase==='test')S.tWork=Date.now()-S.tWork;else{S.tPrac=Date.now()-S.tPrac0;S.tWork=0}S.phase='done';show('quiz');drawQuiz()}
+const QUIZ=()=>[
+ ['Where does the customer’s money get collected?',['Register','Service Tickets','Both'],0],
+ ['Where do groomers get paid out from, including tips?',['Register','Service Tickets','Neither'],1],
+ ['A customer adds a $10 tip. Where does it get entered?',['Register only','Service Tickets only','Both apps'],2]];
+function drawQuiz(){$('#qs').innerHTML=QUIZ().map(([q,o],i)=>`<div class="q"><b style="font-size:18px">${i+1}. ${q}</b><div class="opts">${o.map((t,j)=>`<button data-q="${i}" data-a="${j}" class="${S.quiz[i]===j?'sel':''}">${t}</button>`).join('')}</div></div>`).join('')}
+$('#qdone').onclick=()=>{results();show('handoff')};
+$('#viewRes').onclick=()=>askPin(()=>show('results'));
+
+
+function grade(){const C=[],add=(g,label,ok,cat,d='')=>C.push({g,label,ok:!!ok,cat,d});
+ const same=(a,b)=>[...a].sort().join('|')===[...b].sort().join('|');
+ const tipOk=(v,e)=>{const n=tipNum(v);return e===0?(n===null||n===0):n===e};
+ const shw=v=>tipNum(v)===null?'blank':money(tipNum(v));
+ const SPEC=[['1 · Derek (Luna)',102,'derek',['Bath','De-shed',...(S.demat?['Gland Expression']:[])],10,[['T2',10]],1],
+  ['2 · Priya (Mochi + treats)',103,'priya',['Full Groom','De-shed','Salmon Treats'],0,[['T3',0]],2]];
+ SPEC.forEach(([g,id,cu,items,tip,tix,i])=>{const s=sl(id);
+  add(g,'Right customer attached in Register',s.cust===cu,'acc','Attached: '+(s.cust?person(s.cust).n:'nobody'));
+  add(g,'Register items match the ticket',same(s.items,items),'acc','Register had: '+(s.items.join(', ')||'nothing'));
+  add(g,'Asked about a tip',S.asked[i],'tip');
+  add(g,'Register tip '+money(tip),tipOk(s.tip,tip),'tip','Entered '+shw(s.tip));
+  tix.forEach(([t,v])=>add(g,tk(t).pet+'’s ticket tip '+money(v),tipOk(tk(t).tip,v),'tip','Entered '+shw(tk(t).tip)));
+  add(g,'Sale charged',s.charged,'flow');add(g,tix.length>1?'Both tickets closed':'Ticket closed',tix.every(([t])=>tk(t).closed),'flow')});
+ const g='Interruptions & attention';
+ if(S.demat)add(g,'Caught Sam’s added Gland Expression',sl(102).items.includes('Gland Expression'),'multi');
+ else add(g,'Groomer update (skipped: candidate finished Derek before it came up)',true,'multi');
+ add(g,'Added Priya’s salmon treats to the Register',sl(103).items.includes('Salmon Treats'),'multi');
+ add(g,'Left Ziggy’s ticket open (not ready)',!tk('T6').closed,'multi');
+ add(g,'Didn’t charge Karen Wu’s sale (she isn’t here)',!sl(105).charged,'multi');
+ QUIZ().forEach(([q,o,a],i)=>add('Quiz','Q'+(i+1)+': '+q,S.quiz[i]===a,'learn','Answered: '+(S.quiz[i]==null?'skipped':o[S.quiz[i]])));
+ return C}
+function report(r,CATS,cp){return['Front desk checkout test: '+r.name,'Date: '+r.date,'Score: '+r.pct+'% ('+r.passed+' of '+r.total+' checks)','Time on their own '+r.desk+' · Practice '+(r.practice||'')+' · Intro '+r.training+' · Rule peeks '+r.peeks+' · App switches '+r.switches,'Time per customer: '+(r.perCust||'none finished'),'','By skill:',...CATS.map(([k,n])=>n+': '+cp[k]+'%'),'','Misses:',...(r.misses?r.misses.split('; ').map(m=>'- '+m):['None'])].join('\n')}
+function results(){const C=grade(),ok=C.filter(c=>c.ok).length,pct=Math.round(ok/C.length*100);
+ const CATS=[['acc','Matching the two systems'],['tip','Tips asked & entered in both'],['flow','Finishing each checkout'],['multi','Interruptions & attention'],['learn','Understood the rules (quiz)']];
+ const cp={};CATS.forEach(([k])=>{const a=C.filter(c=>c.cat===k);cp[k]=a.length?Math.round(a.filter(c=>c.ok).length/a.length*100):0});
+ const verdict=pct>=85?'Strong. Picked it up quickly and stayed accurate.':pct>=65?'Middle. Trainable, but check the misses below.':'Struggled with accuracy or multitasking.';
+ const groups=[...new Set(C.map(c=>c.g))];
+ $('#res').innerHTML=`<p class="small">Results · ${esc(cname)} · ${new Date().toLocaleDateString()}</p>
+ <div class="score"><span class="big">${pct}%</span><span style="font-size:18px"><b>${ok} of ${C.length}</b> checks passed<br>${verdict}</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" id="mailBtn">Email these results</a><button class="btn ghost" id="copyBtn">Copy results</button></div><p class="small" id="saveNote"></p>
+ <div class="stats"><div class="stat"><b>${fmt(S.tWork)}</b>on their own</div><div class="stat"><b>${fmt(S.tPrac)}</b>guided practice</div><div class="stat"><b>${fmt(S.tTrain)}</b>reading the intro</div><div class="stat"><b>${S.peeks}</b>peeks at rules</div><div class="stat"><b>${S.switches}</b>app switches</div></div>
+ <p class="small">Time per customer: ${S.custT.map((t,i)=>CUST[i+1].n.split(' ')[0]+' '+fmt(t)).join(' · ')||'none finished'}</p>
+ <h2 style="margin-top:24px">By skill</h2>${CATS.map(([k,n])=>{const p=cp[k];return`<div class="bar"><b>${n}</b><div><i style="width:${p}%"></i></div><span>${p}%</span></div>`}).join('')}
+ ${groups.map(g=>`<h3 class="grp">${g}</h3>`+C.filter(c=>c.g===g).map(c=>`<div class="chk"><span class="m ${c.ok?'ok':'no'}">${c.ok?'✓':'✗'}</span><div>${esc(c.label)}${c.d&&!c.ok?`<small>${esc(c.d)}</small>`:''}</div></div>`).join('')).join('')}
+ <button class="btn" data-restart style="width:100%;margin-top:28px">Start a new candidate</button>`;
+ const rec={id:S.id,ts:Date.now(),date:new Date().toLocaleString([],{dateStyle:'short',timeStyle:'short'}),name:cname,pct,passed:ok,total:C.length,desk:fmt(S.tWork),training:fmt(S.tTrain),peeks:S.peeks,switches:S.switches,
+  c_acc:cp.acc,c_tip:cp.tip,c_flow:cp.flow,c_multi:cp.multi,c_learn:cp.learn,practice:fmt(S.tPrac),perCust:S.custT.map((t,i)=>CUST[i+1].n.split(' ')[0]+' '+fmt(t)).join(' · '),
+  misses:C.filter(c=>!c.ok).map(c=>c.g+': '+c.label+(c.d?' ('+c.d+')':'')).join('; ')};
+ const txt=report(rec,CATS,cp),to=$('#mailTo').value.trim();
+ $('#mailBtn').href='mailto:'+to.replace(/[^\w.@+-]/g,'')+'?subject='+encodeURIComponent('Checkout test: '+cname+' ('+pct+'%)')+'&body='+encodeURIComponent(txt);
+ $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#copyBtn').textContent='Copied'}catch(e){$('#copyBtn').textContent='Copy didn’t work'}};
+ if(!S.saved){S.saved=1;rec.report=txt;hist.push(rec);hist=hist.slice(-200);saveLocal();const n=$('#saveNote');
+  if(lsGet('pp-w3key')){n.textContent='Emailing you the results…';autoSend('Checkout test: '+cname+' ('+pct+'%)',txt).then(r=>{rec.sent=r==='sent';saveLocal();drawHist();n.textContent=rec.sent?'Emailed to you automatically. Also saved on this iPad.':'Couldn’t email automatically (check the Wi-Fi). It’s saved on this iPad: use “Send unsent results” in the interviewer area later, or the Email button.'})}
+  else n.textContent='Saved on this iPad. Add an auto-email key in the interviewer area to get results sent to you automatically.'}
+}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('shut' in d)return shut();
+ if('endnow' in d)return toQuiz();
+ if('restart' in d){$('#cname').value='';loadHist();return show('start')}
+ if(d.tab){if(S.tab!==d.tab){S.tab=d.tab;S.switches++}return renderPane()}
+ if('ask' in d){S.asked[S.cur]=1;return renderCounter()}
+ if('next' in d)return next();
+ if('starttest' in d)return startTest();
+ if(d.gopen){S.gv=d.gopen;return renderPane()}
+ if(d.ropen){S.rv=+d.ropen;return renderPane()}
+ if('back' in d){S.tab==='groom'?S.gv=null:S.rv=null;return renderPane()}
+ if(d.pct){const t=tk(d.pt);t.tip=(sum(t.items)*d.pct/100).toFixed(2);return renderPane()}
+ if(d.close){tk(d.close).closed=true;return renderPane()}
+ if('charge' in d){sl(S.rv).charged=true;return renderPane()}
+ if(d.rm){sl(S.rv).items.splice(+d.rm,1);return renderPane()}
+ if('pickc' in d)return modal(`<h3>Choose customer</h3><div class="money" style="max-width:none"><input id="csearch" placeholder="Search name or pet" autocomplete="off"></div><div class="pick" id="clist">${pickCust()}</div><div class="acts"><button class="btn ghost" data-shut>Cancel</button></div>`);
+ if(d.setc){sl(S.rv).cust=d.setc;shut();return renderPane()}
+ if('additem' in d)return modal(`<h3>Add item</h3>${['Services','Add-ons','Retail'].map(g=>`<div class="lh" style="margin-top:14px">${g}</div><div class="pick grid" style="margin-top:4px">${CAT.filter(c=>c[2]===g).map(([n,p])=>`<button data-addi="${n}"><b>${n}</b><small>${money(p)}</small></button>`).join('')}</div>`).join('')}<div class="acts"><button class="btn ghost" data-shut>Cancel</button></div>`);
+ if(d.addi){sl(S.rv).items.push(d.addi);shut();return renderPane()}
+ if(d.q!=null){S.quiz[+d.q]=+d.a;drawQuiz()}
+});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.ttip){tk(d.ttip).tip=t.value;coach()}
+ if(d.note)tk(d.note).note=t.value;
+ if(d.rtip){const s=sl(d.rtip);s.tip=t.value;const c=$('#chg');if(c)c.textContent='Charge '+money(regTotal(s));coach()}
+ if(t.id==='csearch')$('#clist').innerHTML=pickCust(t.value)});
+}
+</script>
+</body>
+</html>
