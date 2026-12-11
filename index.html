@@ -39,7 +39,7 @@ ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:8px}
 </style>
 <section class="screen on" id="start"><div class="wrap">
   <h1>Front desk checkout test</h1>
-  <p style="max-width:62ch;font-size:17px">A 10–15 minute hands-on test. The candidate learns a few rules, then checks out four customers using two practice apps: a <b>Register</b> that collects money and a <b>Groom Tickets</b> app that pays groomers. Mistakes are planted on purpose, and they'll get interrupted along the way.</p>
+  <p style="max-width:62ch;font-size:17px">A 5–8 minute hands-on test. The candidate first does one practice checkout with step-by-step help, then checks out two customers on their own, using a <b>Register</b> that collects money and a <b>Groom Tickets</b> app that pays groomers. Some mistakes are planted on purpose.</p>
   <div class="start-grid">
     <div class="panel">
       <label class="field">Candidate name<input id="cname" autocomplete="off" placeholder="First and last name"></label>
@@ -50,10 +50,10 @@ ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:8px}
     <div class="panel">
       <h3>What it measures</h3>
       <ol class="how">
-        <li>Learning fast: rules are shown once, then hidden.</li>
+        <li>Learning fast: one guided practice, then on their own.</li>
         <li>Accuracy across two systems: wrong customer, wrong service, missing items.</li>
         <li>Remembering to ask about tips and entering them in both places.</li>
-        <li>Multitasking: a groomer update, a phone message and a retail add-on mid-checkout.</li>
+        <li>Handling changes mid-checkout: a groomer adds a charge, a customer adds treats.</li>
       </ol>
     </div>
   </div>
@@ -67,10 +67,10 @@ ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:8px}
 .chip-reg{background:var(--reg)}.chip-groom{background:var(--teal)}
 </style>
 <section class="screen" id="train"><div class="wrap">
-  <h1>Quick training</h1>
-  <p style="font-size:17px">Read this carefully. Once you start, the rules go away. You can peek with the <b>Rules</b> button, but try to work from memory.</p>
+  <h1>Quick intro</h1>
+  <p style="font-size:17px">Here’s how the front desk works. Next you’ll do one <b>practice checkout with step-by-step help</b>, then two on your own. A short checklist stays on screen the whole time.</p>
   <div class="panel rules" id="rulesBox"></div>
-  <button class="btn" id="ready" style="margin-top:20px;width:100%">I'm ready — open the front desk</button>
+  <button class="btn" id="ready" style="margin-top:20px;width:100%">Start the practice checkout</button>
 </div></section>
 
 <style>
@@ -104,12 +104,16 @@ ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:8px}
 .custbox{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:12px 14px}
 .btn.teal{background:var(--teal)}.btn.dark{background:var(--reg)}.btn.wide{width:100%;margin-top:6px}
 .pct{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 8px}.pct button{min-height:44px;padding:6px 14px;border-radius:99px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:800;cursor:pointer;white-space:nowrap}
+.coach{grid-column:1/-1;background:var(--org);color:#fff;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.coach[hidden]{display:none}
+.coach b{font-size:18px;display:block}.coach .n{font-size:13px;font-weight:800;opacity:.85}.coach .btn{background:#fff;color:var(--org)}
+.hl{outline:4px solid var(--org)!important;outline-offset:2px;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{outline-color:rgba(232,89,12,.3)}}
+.steps{margin:6px 0 12px;padding-left:20px;font-size:15px}.steps li{margin-bottom:4px}.tabs small{display:block;font-size:12px;font-weight:600;opacity:.85}
 .locked{color:var(--mute);font-weight:800;margin:6px 0}
 </style>
 <section class="screen" id="work">
   <div class="top"><span class="t" id="whoTop">Front desk</span><span class="clock" id="clock">0:00</span><button class="btn ghost" id="help">Rules</button><button class="btn ghost" id="end">End</button></div>
-  <div class="desk"><div class="counter" id="counter"></div>
-    <div class="apps"><div class="tabs"><button class="g" data-tab="groom">Groom Tickets</button><button class="r" data-tab="reg">Register</button></div><div class="pane" id="pane"></div></div>
+  <div class="desk"><div class="coach" id="coach" hidden></div><div class="counter" id="counter"></div>
+    <div class="apps"><div class="tabs"><button class="g" data-tab="groom">Groom Tickets<small>pays the groomers</small></button><button class="r" data-tab="reg">Register<small>collects the money</small></button></div><div class="pane" id="pane"></div></div>
   </div>
 </section>
 
@@ -119,7 +123,7 @@ ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:8px}
 .hold{position:relative;overflow:hidden;width:100%;min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
 .hold i{position:absolute;inset:0;width:0;background:var(--org);opacity:.25}
 </style>
-<section class="screen" id="quiz"><div class="wrap"><h1>Last step: 4 quick questions</h1><div id="qs"></div><button class="btn" id="qdone" style="width:100%">Finish</button></div></section>
+<section class="screen" id="quiz"><div class="wrap"><h1>Last step: 3 quick questions</h1><div id="qs"></div><button class="btn" id="qdone" style="width:100%">Finish</button></div></section>
 <section class="screen" id="handoff"><div class="wrap" style="text-align:center;max-width:520px;padding-top:12vh">
   <h1>All done, thank you!</h1><p style="font-size:18px">Please hand the iPad back to your interviewer.</p>
   <button class="hold" id="hold"><i></i><span style="position:relative">Interviewer: press and hold to see results</span></button>
@@ -157,23 +161,22 @@ const person=id=>PEOPLE.find(p=>p.id===id), ph=n=>(PEOPLE.find(p=>p.n===n)||{}).
 const CUST=[
  {n:'Maria Lopez',hi:"Hi! I'm here to pick up Biscuit.",tip:"Sure, let's do 20%."},
  {n:'Derek Chan',hi:"Hey there, picking up Luna.",tip:"Yeah, $10 is good."},
- {n:'Priya Shah',hi:"Hi, I'm here for Mochi! Oh, and I'll grab a bag of those salmon treats too.",tip:"Not today, thanks."},
- {n:'Tom Becker',hi:"Hi, I've got two today: Rocky and Pepper.",tip:"Yes: $20 for Rocky's groomer and $5 for Pepper's."}];
+ {n:'Priya Shah',hi:"Hi, I'm here for Mochi! Oh, and I'll grab a bag of those salmon treats too.",tip:"Not today, thanks."}];
 const RULES=`<h3>Two apps, two jobs</h3>
 <div class="two"><div class="app-chip chip-reg"><b>Register</b>Where the customer pays. Money comes <u>in</u> here.</div><div class="app-chip chip-groom"><b>Groom Tickets</b>What the groomer did. Groomers get paid <u>out</u> from here, tips included.</div></div>
-<h3>For every customer at the counter</h3><ol>
-<li>Find their dog's ticket in <b>Groom Tickets</b>. The ticket is what was actually done.</li>
-<li>Find their sale in <b>Register</b>. Check the right customer is attached (name <i>and</i> pet), and the items and prices match the ticket exactly. Fix the sale if not.</li>
-<li>Retail items like treats and food go in the <b>Register only</b>.</li>
-<li><b>Always ask</b> if they'd like to add a tip, and enter it in <b>both</b> apps. Two dogs with different groomers? Split the tip on each ticket the way the customer asks; the register gets the total.</li>
-<li>Charge the sale in Register, then close the ticket(s). Both lock once done.</li></ol>
-<h3>Also</h3><ul><li>Messages for a groomer go in the <b>Notes</b> on that dog's ticket.</li><li>Don't close tickets or charge sales for dogs that aren't ready or customers who aren't here.</li></ul>`;
+<h3>Every checkout, 5 steps</h3><ol>
+<li><b>Groom Tickets:</b> open the dog’s ticket. It shows what was done.</li>
+<li><b>Register:</b> open the sale. Check the customer (name + last 4 of phone) and that the items match the ticket. Fix anything wrong.</li>
+<li><b>Ask about a tip</b> and enter it in <b>both</b> apps.</li>
+<li><b>Charge</b> the sale in Register.</li>
+<li><b>Close</b> the ticket in Groom Tickets.</li></ol>
+<h3>Good to know</h3><ul><li>Retail items (treats, food) go in the <b>Register only</b>.</li><li>Don’t close tickets for dogs that aren’t ready yet.</li></ul>`;
 $('#rulesBox').innerHTML=RULES;
 let S,timers=[],tick,cname='';
 const fresh=()=>({
- tickets:[['T1','Biscuit','Maria Lopez','Jess',1,['Full Groom','Two-Step Dental']],['T2','Luna','Derek Chan','Sam',1,['Bath','De-shed']],['T3','Mochi','Priya Shah','Jess',1,['Full Groom','De-shed']],['T6','Ziggy','Karen Wu','Alex',0,['Bath']],['T4','Rocky','Tom Becker','Sam',1,['Full Groom']],['T5','Pepper','Tom Becker','Alex',1,['Nail Trim']]].map(([id,pet,own,gr,ready,items])=>({id,pet,own,gr,ready,items,tip:'',note:'',closed:false})),
- sales:[[101,'maria',['Full Groom','Two-Step Dental']],[102,null,['Bath']],[103,'priyas',['Bath','De-shed']],[104,'tom',['Full Groom']],[105,'karen',['Bath']]].map(([id,cust,items])=>({id,cust,items,tip:'',charged:false})),
- cur:0,asked:[0,0,0,0],tab:'groom',gv:null,rv:null,switches:0,peeks:0,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t0:Date.now(),tTrain:0,tWork:0,custT:[],demat:false,phone:false,quiz:{}});
+ tickets:[['T1','Biscuit','Maria Lopez','Jess',1,['Full Groom','Two-Step Dental']],['T2','Luna','Derek Chan','Sam',1,['Bath','De-shed']],['T3','Mochi','Priya Shah','Jess',1,['Full Groom','De-shed']],['T6','Ziggy','Karen Wu','Alex',0,['Bath']]].map(([id,pet,own,gr,ready,items])=>({id,pet,own,gr,ready,items,tip:'',note:'',closed:false})),
+ sales:[[101,'maria',['Full Groom','Two-Step Dental']],[102,null,['Bath']],[103,'priyas',['Bath','De-shed']],[105,'karen',['Bath']]].map(([id,cust,items])=>({id,cust,items,tip:'',charged:false})),
+ cur:0,asked:[0,0,0],phase:'practice',tut:[],tPrac0:0,tPrac:0,tab:'groom',gv:null,rv:null,switches:0,peeks:0,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t0:Date.now(),tTrain:0,tWork:0,custT:[],demat:false,quiz:{}});
 const tk=id=>S.tickets.find(t=>t.id===id), sl=id=>S.sales.find(s=>s.id===+id);
 const tipNum=v=>{const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(n)?null:n};
 const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
@@ -192,7 +195,7 @@ drawHist();
 use('db').then(d=>{DB=d;loadHist()});
 try{$('#mailTo').value=localStorage.getItem('pp-mailto')||''}catch(e){}
 $('#mailTo').addEventListener('change',e=>{try{localStorage.setItem('pp-mailto',e.target.value.trim())}catch(x){}});
-$('#dl').onclick=async()=>{const cols=[['Date','date'],['Candidate','name'],['Score %','pct'],['Checks passed','passed'],['Checks total','total'],['Time at desk','desk'],['Training read time','training'],['Rule peeks','peeks'],['App switches','switches'],['Matching systems %','c_acc'],['Tips %','c_tip'],['Finishing checkout %','c_flow'],['Interruptions %','c_multi'],['Quiz %','c_learn'],['Time per customer','perCust'],['Misses','misses']];
+$('#dl').onclick=async()=>{const cols=[['Date','date'],['Candidate','name'],['Score %','pct'],['Checks passed','passed'],['Checks total','total'],['Time at desk','desk'],['Practice time','practice'],['Intro read time','training'],['Rule peeks','peeks'],['App switches','switches'],['Matching systems %','c_acc'],['Tips %','c_tip'],['Finishing checkout %','c_flow'],['Interruptions %','c_multi'],['Quiz %','c_learn'],['Time per customer','perCust'],['Misses','misses']];
  const cell=v=>{let x=v==null?'':String(v);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
  const csv=[cols.map(c=>cell(c[0])).join(','),...hist.slice().reverse().map(h=>cols.map(c=>cell(h[c[1]]??(c[1]==='desk'?h.time:''))).join(','))].join('\r\n');
  const f=new File(['﻿'+csv],'checkout-test-results.csv',{type:'text/csv'});
@@ -200,19 +203,37 @@ $('#dl').onclick=async()=>{const cols=[['Date','date'],['Candidate','name'],['Sc
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()};
 
 $('#go').onclick=()=>{cname=$('#cname').value.trim()||'Candidate';S=fresh();show('train')};
-$('#ready').onclick=()=>{S.tTrain=Date.now()-S.t0;S.tWork=Date.now();S.custStart=Date.now();$('#whoTop').textContent=cname;show('work');render();
- tick=setInterval(()=>$('#clock').textContent=fmt(Date.now()-S.tWork),1000)};
+$('#ready').onclick=()=>{S.tTrain=Date.now()-S.t0;S.tPrac0=Date.now();$('#whoTop').textContent=cname;$('#clock').textContent='Practice';show('work');render()};
+function startTest(){S.phase='test';S.tPrac=Date.now()-S.tPrac0;S.cur=1;S.switches=0;S.tab='groom';S.gv=null;S.rv=null;S.tWork=Date.now();S.custStart=Date.now();
+ timers.push(setTimeout(()=>{const t=tk('T2'),s=sl(102);if(S.cur===1&&!t.closed&&!s.charged&&$('#work').classList.contains('on')){t.items.push('Gland Expression');S.demat=true;renderPane();
+  modal(`<span class="tag">Groomer at the desk</span><h3>Sam says:</h3><p class="say">“Luna needed her glands expressed, so I just added Gland Expression ($10) to her ticket.”</p><div class="acts"><button class="btn" data-shut>OK</button></div>`)}},15000));
+ $('#clock').textContent='0:00';tick=setInterval(()=>$('#clock').textContent=fmt(Date.now()-S.tWork),1000);render()}
+const TUT=[
+ ['Open Biscuit’s ticket in the Groom Tickets app.','It shows what the groomer actually did.',()=>S.tab==='groom'&&S.gv==='T1',['[data-gopen=T1]','[data-tab=groom]:not(.on)','[data-back]']],
+ ['Ask Maria if she’d like to add a tip.','Always ask, every customer.',()=>S.asked[0],['[data-ask]']],
+ ['She said 20%. Tap the 20% button on Biscuit’s ticket.','That puts Jess’s tip on the ticket.',()=>tipNum(tk('T1').tip)>0,['[data-pct="20"][data-pt=T1]','[data-gopen=T1]','[data-tab=groom]:not(.on)','[data-back]']],
+ ['Now switch to the Register and open Sale #101.','This is where Maria pays.',()=>S.tab==='reg'&&S.rv===101,['[data-ropen="101"]','[data-tab=reg]:not(.on)','[data-back]']],
+ ['Check it matches the ticket, then type the same tip.','Maria Lopez ···0142, Full Groom + Two-Step Dental. This one is correct, but later ones may not be!',()=>tipNum(sl(101).tip)!==null&&tipNum(sl(101).tip)===tipNum(tk('T1').tip),['[data-rtip="101"]','[data-ropen="101"]','[data-tab=reg]:not(.on)','[data-back]']],
+ ['Tap Charge to collect Maria’s payment.','',()=>sl(101).charged,['[data-charge]','[data-ropen="101"]','[data-tab=reg]:not(.on)','[data-back]']],
+ ['Last step: go back to Groom Tickets and close Biscuit’s ticket.','That pays Jess, tip included.',()=>tk('T1').closed,['[data-close=T1]','[data-gopen=T1]','[data-tab=groom]:not(.on)','[data-back]']]];
+function coach(){const c=$('#coach');document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
+ if(!S||S.phase!=='practice'){c.hidden=true;return}c.hidden=false;
+ let i=0;while(i<TUT.length&&(S.tut[i]||TUT[i][2]())){S.tut[i]=1;i++}
+ if(i>=TUT.length){c.innerHTML=`<div style="flex:1"><div class="n">Practice done</div><b>Nice! Now check out 2 customers on your own.</b><div>Same 5 steps, but this time some things will be wrong. Check carefully.</div></div><button class="btn" data-starttest>Start the real test →</button>`;c.querySelector('button').classList.add('hl');return}
+ const t=TUT[i];c.innerHTML=`<div style="flex:1"><div class="n">Practice · step ${i+1} of ${TUT.length}</div><b>${t[0]}</b>${t[1]?`<div>${t[1]}</div>`:''}</div>`;
+ for(const q of t[3]){const el=document.querySelector('#work '+q);if(el){el.classList.add('hl');break}}}
 $('#help').onclick=()=>{S.peeks++;modal(`<div class="rules">${RULES}</div><div class="acts"><button class="btn" data-shut>Back to work</button></div>`)};
 $('#end').onclick=()=>modal(`<h3>End the test now?</h3><p>Customers not finished will count as missed.</p><div class="acts"><button class="btn ghost" data-shut>Keep going</button><button class="btn" data-endnow>End test</button></div>`);
 
 function render(){renderCounter();renderPane()}
 function renderCounter(){const c=CUST[S.cur],ini=c.n.split(' ').map(w=>w[0]).join('');
- $('#counter').innerHTML=`<div class="lh">At the counter · customer ${S.cur+1} of 4</div><div class="who"><div class="av">${ini}</div><b style="font-size:19px">${esc(c.n)}</b></div>
+ $('#counter').innerHTML=`<div class="lh">${S.phase==='practice'?'Practice customer':'Customer '+S.cur+' of 2'}</div><div class="who"><div class="av">${ini}</div><b style="font-size:19px">${esc(c.n)}</b></div>
  <p class="say">“${esc(c.hi)}”</p>${S.asked[S.cur]?`<p class="say">“${esc(c.tip)}”</p>`:`<button class="btn ghost" data-ask>Ask about a tip</button>`}
- <button class="btn" data-next>Done with ${esc(c.n.split(' ')[0])} →</button>
- <div class="lh" style="margin-top:8px">Waiting in line</div><ul class="queue">${CUST.slice(S.cur+1).map(q=>`<li>${esc(q.n)}</li>`).join('')||'<li>Nobody</li>'}</ul>`}
+ ${S.phase==='practice'?'':`<button class="btn" data-next>Done with ${esc(c.n.split(' ')[0])} →</button>`}
+ <div class="lh" style="margin-top:8px">Checkout steps</div><ol class="steps"><li>Open the dog’s ticket</li><li>Open the sale: check customer + items</li><li>Ask about a tip, enter it in both apps</li><li>Charge the sale</li><li>Close the ticket</li></ol>
+ <div class="lh">Waiting in line</div><ul class="queue">${CUST.slice(S.cur+1).map(q=>`<li>${esc(q.n)}</li>`).join('')||'<li>Nobody</li>'}</ul>`;coach()}
 function renderPane(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
- const p=$('#pane');p.className='pane '+(S.tab==='groom'?'g':'r');p.innerHTML=S.tab==='groom'?groomHTML():regHTML()}
+ const p=$('#pane');p.className='pane '+(S.tab==='groom'?'g':'r');p.innerHTML=S.tab==='groom'?groomHTML():regHTML();coach()}
 function groomHTML(){
  if(!S.gv)return`<div class="lh">Today's tickets</div>`+S.tickets.map(t=>`<button class="row" data-gopen="${t.id}"><b>${t.pet}</b><i class="pill ${t.closed?'done':t.ready?'ok':'wip'}">${t.closed?'Closed':t.ready?'Ready for pickup':'In progress'}</i><span>${t.own} · ···${ph(t.own)} · groomer ${t.gr}</span><span class="amt">${money(sum(t.items))}</span></button>`).join('');
  const t=tk(S.gv);
@@ -237,18 +258,13 @@ function pickCust(q=''){const list=PEOPLE.filter(p=>(p.n+p.pets).toLowerCase().i
  return list.map(p=>`<button data-setc="${p.id}"><b>${p.n}</b><small>Phone ···${p.ph} · Pets: ${p.pets}</small></button>`).join('')}
 
 function next(){S.custT.push(Date.now()-S.custStart);S.custStart=Date.now();S.cur++;
- if(S.cur>=4)return toQuiz();
- if(S.cur===1)timers.push(setTimeout(()=>{const t=tk('T2'),s=sl(102);if(S.cur===1&&!t.closed&&!s.charged&&$('#work').classList.contains('on')){t.items.push('Gland Expression');S.demat=true;renderPane();
-  modal(`<span class="tag">Groomer at the desk</span><h3>Sam says:</h3><p class="say">“Luna needed her glands expressed, so I just added Gland Expression ($10) to her ticket.”</p><div class="acts"><button class="btn" data-shut>OK</button></div>`)}},12000));
- if(S.cur===2)timers.push(setTimeout(()=>{if($('#work').classList.contains('on')){S.phone=true;
-  modal(`<span class="tag">Phone ringing</span><h3>Caller:</h3><p class="say">“Hi, this is Karen Wu, Ziggy's mom. Can you let Alex know Ziggy's left ear has been a little sore, so please be gentle? Thanks!”</p><div class="acts"><button class="btn" data-shut>Got it, hang up</button></div>`)}},10000));
+ if(S.cur>=3)return toQuiz();
  render()}
-function toQuiz(){clearInterval(tick);timers.forEach(clearTimeout);shut();S.tWork=Date.now()-S.tWork;show('quiz');drawQuiz()}
+function toQuiz(){clearInterval(tick);timers.forEach(clearTimeout);shut();if(S.phase==='test')S.tWork=Date.now()-S.tWork;else{S.tPrac=Date.now()-S.tPrac0;S.tWork=0}S.phase='done';show('quiz');drawQuiz()}
 const QUIZ=()=>[
  ['Where does the customer’s money get collected?',['Register','Groom Tickets','Both'],0],
  ['Where do groomers get paid out from, including tips?',['Register','Groom Tickets','Neither'],1],
- ['A customer adds a $10 tip. Where does it get entered?',['Register only','Groom Tickets only','Both apps'],2],
- ['What did the phone caller ask you to pass along?',['Ziggy’s left ear is sore, be gentle','Ziggy will be picked up late','Cancel Ziggy’s nail trim','I didn’t get a phone call'],S.phone?0:3]];
+ ['A customer adds a $10 tip. Where does it get entered?',['Register only','Groom Tickets only','Both apps'],2]];
 function drawQuiz(){$('#qs').innerHTML=QUIZ().map(([q,o],i)=>`<div class="q"><b style="font-size:18px">${i+1}. ${q}</b><div class="opts">${o.map((t,j)=>`<button data-q="${i}" data-a="${j}" class="${S.quiz[i]===j?'sel':''}">${t}</button>`).join('')}</div></div>`).join('')}
 $('#qdone').onclick=()=>show('handoff');
 
@@ -260,11 +276,9 @@ function grade(){const C=[],add=(g,label,ok,cat,d='')=>C.push({g,label,ok:!!ok,c
  const same=(a,b)=>[...a].sort().join('|')===[...b].sort().join('|');
  const tipOk=(v,e)=>{const n=tipNum(v);return e===0?(n===null||n===0):n===e};
  const shw=v=>tipNum(v)===null?'blank':money(tipNum(v));
- const SPEC=[['1 · Maria (Biscuit)',101,'maria',['Full Groom','Two-Step Dental'],17,[['T1',17]]],
-  ['2 · Derek (Luna)',102,'derek',['Bath','De-shed',...(S.demat?['Gland Expression']:[])],10,[['T2',10]]],
-  ['3 · Priya (Mochi + treats)',103,'priya',['Full Groom','De-shed','Salmon Treats'],0,[['T3',0]]],
-  ['4 · Tom (Rocky + Pepper)',104,'tom',['Full Groom','Nail Trim'],25,[['T4',20],['T5',5]]]];
- SPEC.forEach(([g,id,cu,items,tip,tix],i)=>{const s=sl(id);
+ const SPEC=[['1 · Derek (Luna)',102,'derek',['Bath','De-shed',...(S.demat?['Gland Expression']:[])],10,[['T2',10]],1],
+  ['2 · Priya (Mochi + treats)',103,'priya',['Full Groom','De-shed','Salmon Treats'],0,[['T3',0]],2]];
+ SPEC.forEach(([g,id,cu,items,tip,tix,i])=>{const s=sl(id);
   add(g,'Right customer attached in Register',s.cust===cu,'acc','Attached: '+(s.cust?person(s.cust).n:'nobody'));
   add(g,'Register items match the ticket',same(s.items,items),'acc','Register had: '+(s.items.join(', ')||'nothing'));
   add(g,'Asked about a tip',S.asked[i],'tip');
@@ -273,14 +287,13 @@ function grade(){const C=[],add=(g,label,ok,cat,d='')=>C.push({g,label,ok:!!ok,c
   add(g,'Sale charged',s.charged,'flow');add(g,tix.length>1?'Both tickets closed':'Ticket closed',tix.every(([t])=>tk(t).closed),'flow')});
  const g='Interruptions & attention';
  if(S.demat)add(g,'Caught Sam’s added Gland Expression',sl(102).items.includes('Gland Expression'),'multi');
- else add(g,'Groomer update (skipped: candidate moved on before it fired)',true,'multi');
+ else add(g,'Groomer update (skipped: candidate finished Derek before it came up)',true,'multi');
  add(g,'Added Priya’s salmon treats to the Register',sl(103).items.includes('Salmon Treats'),'multi');
- if(S.phone)add(g,'Put the phone message in Ziggy’s notes',/ear/i.test(tk('T6').note),'multi','Ziggy’s note: '+(tk('T6').note.trim()||'empty'));
  add(g,'Left Ziggy’s ticket open (not ready)',!tk('T6').closed,'multi');
  add(g,'Didn’t charge Karen Wu’s sale (she isn’t here)',!sl(105).charged,'multi');
  QUIZ().forEach(([q,o,a],i)=>add('Quiz','Q'+(i+1)+': '+q,S.quiz[i]===a,'learn','Answered: '+(S.quiz[i]==null?'skipped':o[S.quiz[i]])));
  return C}
-function report(r,CATS,cp){return['Front desk checkout test: '+r.name,'Date: '+r.date,'Score: '+r.pct+'% ('+r.passed+' of '+r.total+' checks)','Time at desk '+r.desk+' · Training '+r.training+' · Rule peeks '+r.peeks+' · App switches '+r.switches,'Time per customer: '+(r.perCust||'none finished'),'','By skill:',...CATS.map(([k,n])=>n+': '+cp[k]+'%'),'','Misses:',...(r.misses?r.misses.split('; ').map(m=>'- '+m):['None'])].join('\n')}
+function report(r,CATS,cp){return['Front desk checkout test: '+r.name,'Date: '+r.date,'Score: '+r.pct+'% ('+r.passed+' of '+r.total+' checks)','Time on their own '+r.desk+' · Practice '+(r.practice||'')+' · Intro '+r.training+' · Rule peeks '+r.peeks+' · App switches '+r.switches,'Time per customer: '+(r.perCust||'none finished'),'','By skill:',...CATS.map(([k,n])=>n+': '+cp[k]+'%'),'','Misses:',...(r.misses?r.misses.split('; ').map(m=>'- '+m):['None'])].join('\n')}
 function results(){const C=grade(),ok=C.filter(c=>c.ok).length,pct=Math.round(ok/C.length*100);
  const CATS=[['acc','Matching the two systems'],['tip','Tips asked & entered in both'],['flow','Finishing each checkout'],['multi','Interruptions & attention'],['learn','Understood the rules (quiz)']];
  const cp={};CATS.forEach(([k])=>{const a=C.filter(c=>c.cat===k);cp[k]=a.length?Math.round(a.filter(c=>c.ok).length/a.length*100):0});
@@ -288,13 +301,13 @@ function results(){const C=grade(),ok=C.filter(c=>c.ok).length,pct=Math.round(ok
  const groups=[...new Set(C.map(c=>c.g))];
  $('#res').innerHTML=`<p class="small">Results · ${esc(cname)} · ${new Date().toLocaleDateString()}</p>
  <div class="score"><span class="big">${pct}%</span><span style="font-size:18px"><b>${ok} of ${C.length}</b> checks passed<br>${verdict}</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" id="mailBtn">Email these results</a><button class="btn ghost" id="copyBtn">Copy results</button></div><p class="small" id="saveNote"></p>
- <div class="stats"><div class="stat"><b>${fmt(S.tWork)}</b>at the desk</div><div class="stat"><b>${fmt(S.tTrain)}</b>reading training</div><div class="stat"><b>${S.peeks}</b>peeks at rules</div><div class="stat"><b>${S.switches}</b>app switches</div></div>
- <p class="small">Time per customer: ${S.custT.map((t,i)=>CUST[i].n.split(' ')[0]+' '+fmt(t)).join(' · ')||'none finished'}</p>
+ <div class="stats"><div class="stat"><b>${fmt(S.tWork)}</b>on their own</div><div class="stat"><b>${fmt(S.tPrac)}</b>guided practice</div><div class="stat"><b>${fmt(S.tTrain)}</b>reading the intro</div><div class="stat"><b>${S.peeks}</b>peeks at rules</div><div class="stat"><b>${S.switches}</b>app switches</div></div>
+ <p class="small">Time per customer: ${S.custT.map((t,i)=>CUST[i+1].n.split(' ')[0]+' '+fmt(t)).join(' · ')||'none finished'}</p>
  <h2 style="margin-top:24px">By skill</h2>${CATS.map(([k,n])=>{const p=cp[k];return`<div class="bar"><b>${n}</b><div><i style="width:${p}%"></i></div><span>${p}%</span></div>`}).join('')}
  ${groups.map(g=>`<h3 class="grp">${g}</h3>`+C.filter(c=>c.g===g).map(c=>`<div class="chk"><span class="m ${c.ok?'ok':'no'}">${c.ok?'✓':'✗'}</span><div>${esc(c.label)}${c.d&&!c.ok?`<small>${esc(c.d)}</small>`:''}</div></div>`).join('')).join('')}
  <button class="btn" data-restart style="width:100%;margin-top:28px">Start a new candidate</button>`;
  const rec={id:S.id,ts:Date.now(),date:new Date().toLocaleString([],{dateStyle:'short',timeStyle:'short'}),name:cname,pct,passed:ok,total:C.length,desk:fmt(S.tWork),training:fmt(S.tTrain),peeks:S.peeks,switches:S.switches,
-  c_acc:cp.acc,c_tip:cp.tip,c_flow:cp.flow,c_multi:cp.multi,c_learn:cp.learn,perCust:S.custT.map((t,i)=>CUST[i].n.split(' ')[0]+' '+fmt(t)).join(' · '),
+  c_acc:cp.acc,c_tip:cp.tip,c_flow:cp.flow,c_multi:cp.multi,c_learn:cp.learn,practice:fmt(S.tPrac),perCust:S.custT.map((t,i)=>CUST[i+1].n.split(' ')[0]+' '+fmt(t)).join(' · '),
   misses:C.filter(c=>!c.ok).map(c=>c.g+': '+c.label+(c.d?' ('+c.d+')':'')).join('; ')};
  const txt=report(rec,CATS,cp),to=$('#mailTo').value.trim();
  $('#mailBtn').href='mailto:'+to.replace(/[^\w.@+-]/g,'')+'?subject='+encodeURIComponent('Checkout test: '+cname+' ('+pct+'%)')+'&body='+encodeURIComponent(txt);
@@ -311,6 +324,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.tab){if(S.tab!==d.tab){S.tab=d.tab;S.switches++}return renderPane()}
  if('ask' in d){S.asked[S.cur]=1;return renderCounter()}
  if('next' in d)return next();
+ if('starttest' in d)return startTest();
  if(d.gopen){S.gv=d.gopen;return renderPane()}
  if(d.ropen){S.rv=+d.ropen;return renderPane()}
  if('back' in d){S.tab==='groom'?S.gv=null:S.rv=null;return renderPane()}
@@ -325,9 +339,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.q!=null){S.quiz[+d.q]=+d.a;drawQuiz()}
 });
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
- if(d.ttip)tk(d.ttip).tip=t.value;
+ if(d.ttip){tk(d.ttip).tip=t.value;coach()}
  if(d.note)tk(d.note).note=t.value;
- if(d.rtip){const s=sl(d.rtip);s.tip=t.value;const c=$('#chg');if(c)c.textContent='Charge '+money(regTotal(s))}
+ if(d.rtip){const s=sl(d.rtip);s.tip=t.value;const c=$('#chg');if(c)c.textContent='Charge '+money(regTotal(s));coach()}
  if(t.id==='csearch')$('#clist').innerHTML=pickCust(t.value)});
 }
 </script>
